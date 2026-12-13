@@ -311,11 +311,6 @@
 },
 {
 "data": "2026-12-13",
-"card": "EPM-1084",
-"resumo": "Saiba mais explica cada RX (A–D); gabarito C confirmado"
-},
-{
-"data": "2026-12-13",
 "card": "EPM-0277",
 "resumo": "Estomatite moriforme e paracoco (quadro, diagnóstico, tratamento)"
 },
@@ -403,5 +398,10 @@
 "data": "2026-12-13",
 "card": "EPM-0147",
 "resumo": "Baciloscopia negativa no enunciado"
+},
+{
+"data": "2026-12-13",
+"card": "EPM-1084",
+"resumo": "Corrigida a descrição dos RX B (TTRN) e D (pneumotórax à esquerda); gabarito C"
 }
 ]
