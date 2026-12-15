@@ -91,11 +91,12 @@ tab(location.hash === '#pedir' ? 'pe' : 'at');
 window.addEventListener('message', e => { try { const d = JSON.parse(e.data); if (d.event === 'Tally.FormLoaded' || d.event === 'Tally.Resize') if (d.payload?.height) $('tally').style.minHeight = d.payload.height + 'px'; } catch {} });
 
 function sel(){ const a = $('de').value; return [...new Set(ups.filter(u => !a || u.data >= a).map(u => u.card))].sort(); }
+function grp(l){ const m = new Map(); l.forEach(u => { if (!m.has(u.resumo)) m.set(u.resumo, []); m.get(u.resumo).push(u.card); }); return [...m].map(([resumo, cards]) => ({resumo, cards})); }
 function draw(){
   const ids = sel(); $('nc').textContent = ids.length; $('gen').disabled = !ids.length;
   const by = {}; ups.forEach(u => (by[u.data] ||= []).push(u));
   const days = Object.keys(by).sort().reverse().slice(0, 30);
-  $('lista').innerHTML = days.length ? days.map(d => `<div class="day"><h3>${esc(br(d))} · ${by[d].length} card${by[d].length > 1 ? 's' : ''}</h3><ul>${by[d].map(u => `<li><span class="id">${esc(u.card)}</span> — ${esc(u.resumo)}</li>`).join('')}</ul></div>`).join('') : '<p class="msg">Ainda não há correções publicadas.</p>';
+  $('lista').innerHTML = days.length ? days.map(d => `<div class="day"><h3>${esc(br(d))} · ${new Set(by[d].map(u => u.card)).size} card${new Set(by[d].map(u => u.card)).size > 1 ? 's' : ''}</h3><ul>${grp(by[d]).map(g => g.cards.length > 3 ? `<li><span class="id">${g.cards.length} cards</span> — ${esc(g.resumo)}</li>` : g.cards.map(c => `<li><span class="id">${esc(c)}</span> — ${esc(g.resumo)}</li>`).join('')).join('')}</ul></div>`).join('') : '<p class="msg">Ainda não há correções publicadas.</p>';
 }
 $('de').addEventListener('change', draw);
 
