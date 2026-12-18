@@ -8268,5 +8268,30 @@
 "data": "2026-12-18",
 "card": "EPM-1407",
 "resumo": "Card novo: indicadores de mortalidade"
+},
+{
+"data": "2026-12-18",
+"card": "EPM-1102",
+"resumo": "Imagem da frente repetida no verso"
+},
+{
+"data": "2026-12-18",
+"card": "EPM-0662",
+"resumo": "Foto + esquema no verso"
+},
+{
+"data": "2026-12-18",
+"card": "EPM-0794",
+"resumo": "Separado em 3: fica a uretrografia; todas as imagens no verso"
+},
+{
+"data": "2026-12-18",
+"card": "EPM-1409",
+"resumo": "Card novo: lesão de bexiga extraperitoneal na cistografia (separado do 0794)"
+},
+{
+"data": "2026-12-18",
+"card": "EPM-1410",
+"resumo": "Card novo: lesão de bexiga intraperitoneal na cistografia (separado do 0794)"
 }
 ]
